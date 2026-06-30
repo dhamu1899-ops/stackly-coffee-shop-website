@@ -22,7 +22,6 @@ function adminShell(active, title, content) {
         <a class="stack-brand" href="#home"><img src="assets/stackly-logo.svg" alt="Stackly logo"><span>Stackly<small>online store</small></span></a>
         <button class="stack-menu-toggle" type="button" aria-label="Open dashboard menu"><i class="fa-solid fa-bars"></i></button>
         <nav class="stack-menu">${adminMenu(active)}</nav>
-        <div class="admin-side-card"><h3>Keep Your Store Running Smoothly</h3><p>Monitor sales, manage products and delight more customers.</p><a href="#admin-reports">View Reports</a><img src="assets/prod-cup.webp" alt="Coffee report"></div>
       </aside>
       <main class="stack-main admin-main">
         <header class="stack-top admin-top"><h1>${title}</h1><div class="admin-top-actions"><button class="date-filter"><i class="fa-regular fa-calendar"></i>Jun 22, 2026 - Jun 29, 2026<i class="fa-solid fa-chevron-down"></i></button><button class="bell" aria-label="Notifications"><i class="fa-solid fa-bell"></i><span>8</span></button><div class="stack-user"><img src="assets/blog-1.webp" alt="${user.name}"><div><b>${user.name}</b><small>${user.email}</small></div><i class="fa-solid fa-chevron-down"></i></div></div></header>
@@ -48,7 +47,7 @@ function adminCustomers() {
 }
 
 function adminCoupons() {
-  return adminShell("admin-coupons", "Coupons", `<div class="dash-detail-grid product-detail-grid">${[["STACKLY20","20% off bundles","76 uses","Active"],["FREESHIP","Free delivery Salem","132 uses","Active"],["MORNING10","10% morning cup","44 uses","Paused"],["LOYAL500","Reward member deal","21 uses","Active"]].map(c=>`<article class="dash-card coupon-detail"><h2>${c[0]}</h2><p>${c[1]}</p><b>${c[2]}</b><span class="match-status ${c[3] === "Paused" ? "orange" : "green"}">${c[3]}</span><a class="dash-gold-btn" href="#admin-coupons">Edit Coupon</a></article>`).join("")}</div>`);
+  return adminShell("admin-coupons", "Coupons", `<div class="dash-detail-grid product-detail-grid">${[["STACKLY20","20% off bundles","76 uses","Active"],["FREESHIP","Free delivery Salem","132 uses","Active"],["MORNING10","10% morning cup","44 uses","Paused"],["LOYAL500","Reward member deal","21 uses","Active"]].map(c=>`<article class="dash-card coupon-detail"><h2>${c[0]}</h2><p>${c[1]}</p><b>${c[2]}</b><div class="coupon-actions"><span class="match-status ${c[3] === "Paused" ? "orange" : "green"}">${c[3]}</span><a class="dash-gold-btn" href="#admin-coupons">Edit Coupon</a></div></article>`).join("")}</div>`);
 }
 
 function adminReports() {

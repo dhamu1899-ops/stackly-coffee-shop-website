@@ -73,7 +73,7 @@ function bindPage() {
     document.body.classList.toggle("menu-lock", sidebar.classList.contains("menu-open"));
     btn.querySelector("i").className = sidebar.classList.contains("menu-open") ? "fa-solid fa-xmark" : "fa-solid fa-bars";
   }));
-  document.querySelectorAll(".stackly-dash button:not(.stack-menu-toggle), .stackly-dash .dash-gold-btn, .stackly-dash .dash-black-btn, .stackly-dash .product-actions a, .stackly-dash .detail-table a, .stackly-dash .reward-list a, .stackly-dash .low-alerts a, .stackly-dash .admin-side-card a, .stackly-dash .view-link, .stackly-dash .favorite-detail-card > button").forEach(action => {
+  document.querySelectorAll(".stackly-dash button:not(.stack-menu-toggle), .stackly-dash .dash-gold-btn, .stackly-dash .dash-black-btn, .stackly-dash .product-actions a, .stackly-dash .detail-table a, .stackly-dash .reward-list a, .stackly-dash .low-alerts a, .stackly-dash .view-link, .stackly-dash .favorite-detail-card > button").forEach(action => {
     if (action.closest(".stack-menu")) return;
     action.addEventListener("click", event => {
       event.preventDefault();

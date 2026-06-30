@@ -17,7 +17,6 @@ function customerDashboard() {
           <a href="#customer-support"><i class="fa-solid fa-headset"></i>Support</a>
           <a href="#home"><i class="fa-solid fa-arrow-right-from-bracket"></i>Logout</a>
         </nav>
-        <img class="sidebar-cup" src="assets/trust-cup.webp" alt="Coffee cup">
       </aside>
       <main class="stack-main">
         <header class="stack-top">

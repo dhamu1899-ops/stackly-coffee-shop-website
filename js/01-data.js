@@ -12,6 +12,7 @@ const products = [
   ["MyCoffeeShop Cup", "prod-mug.webp", 19, "coffee", true],
   ["Ephiopian Aroma", "prod-bag.webp", 9, "roasted", false, "$9.00 - $19.99"],
   ["Green Africana", "prod-green.webp", 9, "green", false],
+  ["Italian Espresso", "prod-bag-cup.webp", 16, "italian", false],
   ["American Black Coffee", "prod-cup.webp", 14, "coffee", false],
   ["Accessory", "prod-cap.webp", 4.66, "accessory", false],
   ["Coffea Canephora", "prod-bag-cup.webp", 23.05, "roasted", false],

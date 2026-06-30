@@ -1,6 +1,7 @@
 // Home page template and home feature blocks.
 
 function home() {
+  const previewProducts = ["coffee", "green", "italian", "roasted"].map(cat => products.find(product => product[3] === cat)).filter(Boolean);
   return `
     <div class="page">
       <section class="hero">
@@ -28,7 +29,7 @@ function home() {
         <div class="container">
           <div class="title-center reveal"><div class="ghost">Products</div><p class="eyebrow">Choose your coffee</p><h2>Recent Products</h2></div>
           <div class="tabs" data-tabs><button class="active" data-filter="all">Coffee</button><button data-filter="green">Green coffee</button><button data-filter="italian">Italian</button><button data-filter="roasted">Roasted coffee</button></div>
-          <div class="product-row">${products.slice(0,4).map(p => productCard(p, true)).join("")}</div>
+          <div class="product-row">${previewProducts.map(p => productCard(p, true)).join("")}</div>
           <div class="view-all"><a class="btn outline" href="#shop">View all products</a></div>
         </div>
       </section>
@@ -71,7 +72,8 @@ function home() {
           </div>
         </div>
       </section>
-      <section class="section"><div class="container"><div class="title-center reveal"><div class="ghost">Blog</div><p class="eyebrow">Our Blog</p><h2>Recent posts</h2></div><div class="post-grid">${posts.slice(0,3).map(postCard).join("")}</div><div class="view-all"><a class="btn outline" href="#blog">Read more</a></div></div></section>
+      ${roastJourney()}${cafeServices()}
+      <section class="section"><div class="container"><div class="title-center reveal"><div class="ghost">Blog</div><p class="eyebrow">Our Blog</p><h2>Recent posts</h2></div><div class="post-grid">${posts.slice(0,4).map(postCard).join("")}</div><div class="view-all"><a class="btn outline" href="#blog">Read more</a></div></div></section>
       ${footer()}
     </div>`;
 }

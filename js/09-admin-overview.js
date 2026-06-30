@@ -18,7 +18,6 @@ function adminDashboard() {
           <a href="#admin-settings"><i class="fa-solid fa-gear"></i>Settings</a>
           <a href="#home"><i class="fa-solid fa-power-off"></i>Logout</a>
         </nav>
-        <div class="admin-side-card"><h3>Keep Your Store Running Smoothly</h3><p>Monitor sales, manage products and delight more customers.</p><a href="#admin-reports">View Reports</a><img src="assets/prod-cup.webp" alt="Coffee report"></div>
       </aside>
       <main class="stack-main admin-main">
         <header class="stack-top admin-top">

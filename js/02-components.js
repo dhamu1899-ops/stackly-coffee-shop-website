@@ -49,21 +49,81 @@ function footer() {
     ${newsletter()}
     <footer class="footer">
       <div class="container footer-main">
-        <div>
+        <div class="footer-about">
           <a class="brand" href="#home"><img class="brand-logo" src="assets/stackly-logo.svg" alt="Stackly logo"><span class="brand-name">Stackly<small>online store</small></span></a>
           <p>Stackly Coffee Private Limited, Five Roads, Salem. Fresh coffee, fast delivery, and friendly cafe partnership support.</p>
         </div>
-        <div>
-          <h3>Explore</h3>
-          <div class="footer-links">
-            <a href="#home">Home</a><a href="#blog">Blog</a>
-            <a href="#contacts">Contact Us</a><a href="#about">About us</a>
-            <a href="#shop">Products</a><a href="#gallery">Gallery</a>
+        <div class="footer-columns">
+          <div>
+            <h3>Explore</h3>
+            <div class="footer-links">
+              <a href="#home">Home</a>
+              <a href="#blog">Blog</a>
+              <a href="#about">About us</a>
+              <a href="#gallery">Gallery</a>
+              <a href="#shop">Products</a>
+            </div>
+          </div>
+          <div>
+            <h3>Branches</h3>
+            <div class="footer-links">
+              <a href="#404">Salem</a>
+              <a href="#404">Chennai</a>
+              <a href="#404">Bengaluru</a>
+              <a href="#404">Coimbatore</a>
+            </div>
+          </div>
+          <div>
+            <h3>Support</h3>
+            <div class="footer-links">
+              <a href="#404">Contact Us</a>
+              <a href="#404">Customer Care</a>
+              <a href="#404">Dashboard</a>
+              <a href="#404">Cafe Partners</a>
+            </div>
+          </div>
+          <div>
+            <h3>Contact Us</h3>
+            <div class="footer-contact">
+              <p><i class="fa-solid fa-envelope"></i> hello@stacklycoffee.com</p>
+              <p><i class="fa-solid fa-phone"></i> +91 98765 43210</p>
+              <p><i class="fa-solid fa-location-dot"></i> Five Roads, Salem, Tamil Nadu</p>
+            </div>
           </div>
         </div>
       </div>
       <div class="copyright">Stackly &copy; All Rights Reserved - 2026</div>
     </footer>`;
+}
+
+function roastJourney() {
+  return `
+    <section class="section roast-journey">
+      <div class="container journey-grid reveal">
+        <div>
+          <p class="eyebrow">From bean to cup</p>
+          <h2>Roasted fresh for every order</h2>
+          <p>Our baristas balance grind, roast, and brew time so every Stackly cup arrives with a smooth aroma and a full coffee finish.</p>
+          <div class="journey-steps">
+            <span><b>01</b> Select beans</span>
+            <span><b>02</b> Roast daily</span>
+            <span><b>03</b> Pack fresh</span>
+          </div>
+        </div>
+        <img src="assets/blog-7.webp" alt="Fresh coffee brewing">
+      </div>
+    </section>`;
+}
+
+function cafeServices() {
+  return `
+    <section class="section cafe-services">
+      <div class="container cafe-grid reveal">
+        <article><i class="fa-solid fa-mug-saucer"></i><h3>Signature brews</h3><p>Espresso, americano, and roasted blends prepared for daily cafe menus.</p></article>
+        <article><i class="fa-solid fa-box-open"></i><h3>Fresh packs</h3><p>Roasted coffee packs and accessories ready for home and office orders.</p></article>
+        <article><i class="fa-solid fa-handshake"></i><h3>Cafe partners</h3><p>Simple supply support for branches, counters, and local coffee teams.</p></article>
+      </div>
+    </section>`;
 }
 
 function salePoints() {

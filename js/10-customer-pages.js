@@ -21,7 +21,6 @@ function customerShell(active, title, content) {
         <a class="stack-brand" href="#home"><img src="assets/stackly-logo.svg" alt="Stackly logo"><span>Stackly<small>online store</small></span></a>
         <button class="stack-menu-toggle" type="button" aria-label="Open dashboard menu"><i class="fa-solid fa-bars"></i></button>
         <nav class="stack-menu">${customerMenu(active)}</nav>
-        <img class="sidebar-cup" src="assets/trust-cup.webp" alt="Coffee cup">
       </aside>
       <main class="stack-main">
         <header class="stack-top">
