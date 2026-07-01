@@ -76,9 +76,9 @@ function footer() {
           <div>
             <h3>Support</h3>
             <div class="footer-links">
-              <a href="#404">Contact Us</a>
-              <a href="#404">Customer Care</a>
-              <a href="#404">Dashboard</a>
+              <a href="#404">Get in Touch</a>
+              <a href="#404">Guest Services</a>
+              <a href="#404">Help Desk</a>
               <a href="#404">Cafe Partners</a>
             </div>
           </div>
