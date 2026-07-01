@@ -83,7 +83,7 @@ function footer() {
             </div>
           </div>
           <div>
-            <h3>Contact Us</h3>
+            <h3>Contact </h3>
             <div class="footer-contact">
               <p><i class="fa-solid fa-envelope"></i> hello@stacklycoffee.com</p>
               <p><i class="fa-solid fa-phone"></i> +91 98765 43210</p>
