@@ -326,7 +326,7 @@ function contacts() {
 
 function login() {
   return `
-    <section class="auth-page">
+    <section class="auth-page" id="login">
       <div class="container auth-wrap reveal">
         <div class="auth-visual">
           <img src="assets/video-cup.webp" alt="Stackly coffee welcome">
@@ -388,6 +388,39 @@ function login() {
             <p class="auth-message" aria-live="polite"></p>
           </form>
         </div>
+      </div>
+    </section>`;
+}
+
+function checkoutPage() {
+  const itemCount = cart.reduce((sum, item) => sum + item.qty, 0);
+  const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  return `
+    <section class="checkout-page">
+      <a class="checkout-close" href="#home" aria-label="Close checkout"><i class="fa-solid fa-xmark"></i></a>
+      <div class="container checkout-wrap reveal">
+        <div class="checkout-card">
+          <p class="eyebrow">Secure checkout</p>
+          <h1>Complete your coffee order</h1>
+          <p>${itemCount ? `Review ${itemCount} item(s), confirm your details, and place your Stackly order.` : "Your cart is empty. Add your favorite coffee products before checkout."}</p>
+          ${itemCount ? `<form class="checkout-form" data-form="checkout">
+            <div class="form-row">
+              <div class="auth-field"><label>Full name</label><input required placeholder="Your name"></div>
+              <div class="auth-field"><label>Phone number</label><input required placeholder="+91 98765 43210"></div>
+            </div>
+            <div class="auth-field"><label>Email address</label><input required type="email" placeholder="you@example.com"></div>
+            <div class="auth-field"><label>Delivery address</label><textarea required placeholder="House number, street, city"></textarea></div>
+            <div class="auth-submit"><button class="btn" type="submit">Place order</button><a class="btn dark" href="#shop">Continue shopping</a></div>
+            <p class="auth-message" aria-live="polite"></p>
+          </form>` : `<div class="hero-actions"><a class="btn" href="#shop">Shop products</a><a class="btn dark" href="#home">Back home</a></div>`}
+        </div>
+        <aside class="checkout-summary">
+          <h2>Order summary</h2>
+          <div class="checkout-items">
+            ${cart.length ? cart.map(item => `<article><img src="assets/${item.image}" alt="${item.name}"><div><b>${item.name}</b><span>${item.qty} x ${money(item.price)}</span></div><strong>${money(item.price * item.qty)}</strong></article>`).join("") : "<p>No products in the cart.</p>"}
+          </div>
+          <div class="checkout-total"><span>Total</span><strong>${money(total)}</strong></div>
+        </aside>
       </div>
     </section>`;
 }
@@ -739,20 +772,22 @@ function adminSettings() {
   return adminShell("admin-settings", "Settings", `<div class="dash-detail-grid"><section class="dash-card settings-form"><h3>Store Settings</h3><form data-form="settings"><label>Store Name</label><input value="Stackly Online Store"><label>Support Email</label><input value="hello@stacklysalem.com"><label>Default Delivery Area</label><input value="Salem, Tamil Nadu"><button class="dash-gold-btn" type="submit">Save Settings</button></form></section><section class="dash-card settings-form"><h3>Admin Preferences</h3><form data-form="settings"><label>Currency</label><select><option>USD</option><option>INR</option></select><label>Notifications</label><select><option>Email and dashboard</option><option>Dashboard only</option></select><button class="dash-gold-btn" type="submit">Update Preferences</button></form></section></div>`);
 }
 
-const routes = { home, about, shop, blog, gallery: galleryPage, contacts, login, "customer-dashboard": customerDashboard, "customer-orders": customerOrders, "customer-favorites": customerFavorites, "customer-delivery": customerDelivery, "customer-rewards": customerRewards, "customer-profile": customerProfile, "customer-support": customerSupport, "admin-dashboard": adminDashboard, "admin-orders": adminOrders, "admin-products": adminProducts, "admin-inventory": adminInventory, "admin-customers": adminCustomers, "admin-coupons": adminCoupons, "admin-reports": adminReports, "admin-settings": adminSettings, "404": notFound, "not-found": notFound };
+const routes = { home, about, shop, blog, gallery: galleryPage, contacts, login, checkout: checkoutPage, "customer-dashboard": customerDashboard, "customer-orders": customerOrders, "customer-favorites": customerFavorites, "customer-delivery": customerDelivery, "customer-rewards": customerRewards, "customer-profile": customerProfile, "customer-support": customerSupport, "admin-dashboard": adminDashboard, "admin-orders": adminOrders, "admin-products": adminProducts, "admin-inventory": adminInventory, "admin-customers": adminCustomers, "admin-coupons": adminCoupons, "admin-reports": adminReports, "admin-settings": adminSettings, "404": notFound, "not-found": notFound };
 
 function render() {
   const route = location.hash.replace("#", "") || "home";
   clearInterval(heroTimer);
   clearInterval(testimonialTimer);
-  document.body.classList.toggle("auth-mode", route === "login" || route === "404" || route === "not-found" || route.startsWith("customer-") || route.startsWith("admin-") || !routes[route]);
+  document.body.classList.toggle("auth-mode", route === "login" || route === "checkout" || route === "404" || route === "not-found" || route.startsWith("customer-") || route.startsWith("admin-") || !routes[route]);
   app.innerHTML = (routes[route] || notFound)().replaceAll("â–²", "+");
   document.querySelectorAll(".main-nav a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === `#${route}`));
   document.querySelector(".header-start").classList.toggle("active", route === "login");
   nav.classList.remove("open");
   document.body.classList.remove("menu-lock");
+  document.querySelector(".nav-toggle").setAttribute("aria-expanded", "false");
   document.querySelector(".nav-toggle i").className = "fa-solid fa-bars";
   bindPage();
+  updateTopButton();
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
@@ -782,6 +817,10 @@ function bindPage() {
         button.textContent = "Saved";
         setTimeout(() => button.textContent = oldText, 1400);
       }
+      return;
+    }
+    if (form.dataset.form === "checkout") {
+      location.hash = "404";
       return;
     }
     form.reset();
@@ -836,7 +875,13 @@ function addCart(name, price, image) {
 }
 
 function updateCart() {
-  cartCount.textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+  const count = cart.reduce((sum, item) => sum + item.qty, 0);
+  cartCount.textContent = count;
+  const cartTrigger = document.querySelector(".cart-trigger");
+  if (cartTrigger) {
+    cartTrigger.setAttribute("aria-label", `Open cart, ${count} item${count === 1 ? "" : "s"}`);
+    cartTrigger.title = `Open cart (${count} item${count === 1 ? "" : "s"})`;
+  }
   cartItems.innerHTML = cart.length ? cart.map((item, i) => `
     <li class="cart-item">
       <img src="assets/${item.image}" alt="${item.name}">
@@ -980,12 +1025,13 @@ function startCounters() {
 document.querySelector(".nav-toggle").addEventListener("click", event => {
   nav.classList.toggle("open");
   document.body.classList.toggle("menu-lock", nav.classList.contains("open"));
+  event.currentTarget.setAttribute("aria-expanded", String(nav.classList.contains("open")));
   event.currentTarget.querySelector("i").className = nav.classList.contains("open") ? "fa-solid fa-xmark" : "fa-solid fa-bars";
 });
 document.querySelector(".cart-trigger").addEventListener("click", () => drawer.classList.add("open"));
 document.querySelector(".checkout").addEventListener("click", () => {
   drawer.classList.remove("open");
-  location.hash = "404";
+  location.hash = cart.length ? "checkout" : "shop";
 });
 document.querySelectorAll(".drawer-close").forEach(btn => btn.addEventListener("click", () => {
   drawer.classList.remove("open");
@@ -998,7 +1044,13 @@ function switchAuth(tab) {
   document.querySelector("#signupForm").classList.toggle("active", tab === "signup");
 }
 
+function updateTopButton() {
+  const shouldShow = scrollY > 500;
+  toTop.classList.toggle("show", shouldShow);
+  toTop.setAttribute("aria-hidden", String(!shouldShow));
+}
+
 toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-window.addEventListener("scroll", () => toTop.classList.toggle("show", scrollY > 500));
+window.addEventListener("scroll", updateTopButton);
 window.addEventListener("hashchange", render);
 render();

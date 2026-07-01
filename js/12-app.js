@@ -1,18 +1,20 @@
 // Routes, interactions, cart behavior, sliders, and app boot.
 
-const routes = { home, about, shop, blog, gallery: galleryPage, contacts, login, "customer-dashboard": customerDashboard, "customer-orders": customerOrders, "customer-favorites": customerFavorites, "customer-delivery": customerDelivery, "customer-rewards": customerRewards, "customer-profile": customerProfile, "customer-support": customerSupport, "admin-dashboard": adminDashboard, "admin-orders": adminOrders, "admin-products": adminProducts, "admin-inventory": adminInventory, "admin-customers": adminCustomers, "admin-coupons": adminCoupons, "admin-reports": adminReports, "admin-settings": adminSettings, "404": notFound, "not-found": notFound };
+const routes = { home, about, shop, blog, gallery: galleryPage, contacts, login, checkout: checkoutPage, "customer-dashboard": customerDashboard, "customer-orders": customerOrders, "customer-favorites": customerFavorites, "customer-delivery": customerDelivery, "customer-rewards": customerRewards, "customer-profile": customerProfile, "customer-support": customerSupport, "admin-dashboard": adminDashboard, "admin-orders": adminOrders, "admin-products": adminProducts, "admin-inventory": adminInventory, "admin-customers": adminCustomers, "admin-coupons": adminCoupons, "admin-reports": adminReports, "admin-settings": adminSettings, "404": notFound, "not-found": notFound };
 
 function render() {
   const route = location.hash.replace("#", "") || "home";
   clearInterval(heroTimer);
   clearInterval(testimonialTimer);
-  document.body.classList.toggle("auth-mode", route === "login" || route === "404" || route === "not-found" || route.startsWith("customer-") || route.startsWith("admin-") || !routes[route]);
+  document.body.classList.toggle("auth-mode", route === "login" || route === "checkout" || route === "404" || route === "not-found" || route.startsWith("customer-") || route.startsWith("admin-") || !routes[route]);
   app.innerHTML = (routes[route] || notFound)().replaceAll("â–²", "+");
   document.querySelectorAll(".main-nav a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === `#${route}`));
   document.querySelector(".header-start").classList.toggle("active", route === "login");
   nav.classList.remove("open");
   document.body.classList.remove("menu-lock");
+  document.querySelector(".nav-toggle").setAttribute("aria-expanded", "false");
   document.querySelector(".nav-toggle i").className = "fa-solid fa-bars";
+  updateTopButton();
   bindPage();
   window.scrollTo({ top: 0, behavior: "instant" });
 }
@@ -43,6 +45,10 @@ function bindPage() {
         button.textContent = "Saved";
         setTimeout(() => button.textContent = oldText, 1400);
       }
+      return;
+    }
+    if (form.dataset.form === "checkout") {
+      location.hash = "404";
       return;
     }
     form.reset();
@@ -97,7 +103,13 @@ function addCart(name, price, image) {
 }
 
 function updateCart() {
-  cartCount.textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+  const count = cart.reduce((sum, item) => sum + item.qty, 0);
+  cartCount.textContent = count;
+  const cartTrigger = document.querySelector(".cart-trigger");
+  if (cartTrigger) {
+    cartTrigger.setAttribute("aria-label", `Open cart, ${count} item${count === 1 ? "" : "s"}`);
+    cartTrigger.title = `Open cart (${count} item${count === 1 ? "" : "s"})`;
+  }
   cartItems.innerHTML = cart.length ? cart.map((item, i) => `
     <li class="cart-item">
       <img src="assets/${item.image}" alt="${item.name}">
@@ -241,12 +253,13 @@ function startCounters() {
 document.querySelector(".nav-toggle").addEventListener("click", event => {
   nav.classList.toggle("open");
   document.body.classList.toggle("menu-lock", nav.classList.contains("open"));
+  event.currentTarget.setAttribute("aria-expanded", String(nav.classList.contains("open")));
   event.currentTarget.querySelector("i").className = nav.classList.contains("open") ? "fa-solid fa-xmark" : "fa-solid fa-bars";
 });
 document.querySelector(".cart-trigger").addEventListener("click", () => drawer.classList.add("open"));
 document.querySelector(".checkout").addEventListener("click", () => {
   drawer.classList.remove("open");
-  location.hash = "404";
+  location.hash = cart.length ? "checkout" : "shop";
 });
 document.querySelectorAll(".drawer-close").forEach(btn => btn.addEventListener("click", () => {
   drawer.classList.remove("open");
@@ -259,7 +272,13 @@ function switchAuth(tab) {
   document.querySelector("#signupForm").classList.toggle("active", tab === "signup");
 }
 
+function updateTopButton() {
+  const shouldShow = scrollY > 500;
+  toTop.classList.toggle("show", shouldShow);
+  toTop.setAttribute("aria-hidden", String(!shouldShow));
+}
+
 toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-window.addEventListener("scroll", () => toTop.classList.toggle("show", scrollY > 500));
+window.addEventListener("scroll", updateTopButton);
 window.addEventListener("hashchange", render);
 render();

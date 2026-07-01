@@ -76,14 +76,14 @@ function footer() {
           <div>
             <h3>Support</h3>
             <div class="footer-links">
-              <a href="#404">Get in Touch</a>
-              <a href="#404">Guest Services</a>
-              <a href="#404">Help Desk</a>
+              <a href="#404">Contact Us</a>
+              <a href="#404">Customer Care</a>
+              <a href="#404">Dashboard</a>
               <a href="#404">Cafe Partners</a>
             </div>
           </div>
           <div>
-            <h3>Contact </h3>
+            <h3>Contact</h3>
             <div class="footer-contact">
               <p><i class="fa-solid fa-envelope"></i> hello@stacklycoffee.com</p>
               <p><i class="fa-solid fa-phone"></i> +91 98765 43210</p>
@@ -131,9 +131,9 @@ function salePoints() {
     <section class="section">
       <div class="container split-grid reveal">
         <div>
-          <h2>Sale and delivery<br>points</h2>
+          <h2>Store branches<br>and delivery points</h2>
           <p>Sed sagittis sodales lobortis. Curabitur in eleifend turpis, id vehicula odio. Donec pulvinar tellus eget magna aliquet ultricies.</p>
-          <h3 class="eyebrow" style="font-size:26px;margin-top:34px">Where buy our coffee:</h3>
+          <h3 class="eyebrow" style="font-size:26px;margin-top:34px">Where to buy our coffee:</h3>
           <div class="country-grid">
             <span>Canada (23)</span><span>Brazil (96)</span><span>Russia (2)</span>
             <span>USA (67)</span><span>Argentina (43)</span><span>Asia (26)</span>
@@ -157,7 +157,7 @@ function dealer() {
         </div>
         <img src="assets/trust-cup.webp" alt="Latte cup">
         <div>
-          <h2>Become our dealer</h2>
+          <h2>Become a Stackly partner</h2>
           <p>Curabitur sollicitudin ultrices tortor, eget pulvinar risus cursus eu. Vivamus sit amet odio massa. Vivamus dapibus elementum tellus.</p>
           <div class="hero-actions"><a class="btn dark" href="#shop">Become a dealer</a><a class="btn" href="#contacts">Contact us</a></div>
         </div>

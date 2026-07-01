@@ -2,7 +2,7 @@
 
 function login() {
   return `
-    <section class="auth-page">
+    <section class="auth-page" id="login">
       <div class="container auth-wrap reveal">
         <div class="auth-visual">
           <img src="assets/video-cup.webp" alt="Stackly coffee welcome">
@@ -64,6 +64,39 @@ function login() {
             <p class="auth-message" aria-live="polite"></p>
           </form>
         </div>
+      </div>
+    </section>`;
+}
+
+function checkoutPage() {
+  const itemCount = cart.reduce((sum, item) => sum + item.qty, 0);
+  const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  return `
+    <section class="checkout-page">
+      <a class="checkout-close" href="#home" aria-label="Close checkout"><i class="fa-solid fa-xmark"></i></a>
+      <div class="container checkout-wrap reveal">
+        <div class="checkout-card">
+          <p class="eyebrow">Secure checkout</p>
+          <h1>Complete your coffee order</h1>
+          <p>${itemCount ? `Review ${itemCount} item(s), confirm your details, and place your Stackly order.` : "Your cart is empty. Add your favorite coffee products before checkout."}</p>
+          ${itemCount ? `<form class="checkout-form" data-form="checkout">
+            <div class="form-row">
+              <div class="auth-field"><label>Full name</label><input required placeholder="Your name"></div>
+              <div class="auth-field"><label>Phone number</label><input required placeholder="+91 98765 43210"></div>
+            </div>
+            <div class="auth-field"><label>Email address</label><input required type="email" placeholder="you@example.com"></div>
+            <div class="auth-field"><label>Delivery address</label><textarea required placeholder="House number, street, city"></textarea></div>
+            <div class="auth-submit"><button class="btn" type="submit">Place order</button><a class="btn dark" href="#shop">Continue shopping</a></div>
+            <p class="auth-message" aria-live="polite"></p>
+          </form>` : `<div class="hero-actions"><a class="btn" href="#shop">Shop products</a><a class="btn dark" href="#home">Back home</a></div>`}
+        </div>
+        <aside class="checkout-summary">
+          <h2>Order summary</h2>
+          <div class="checkout-items">
+            ${cart.length ? cart.map(item => `<article><img src="assets/${item.image}" alt="${item.name}"><div><b>${item.name}</b><span>${item.qty} x ${money(item.price)}</span></div><strong>${money(item.price * item.qty)}</strong></article>`).join("") : "<p>No products in the cart.</p>"}
+          </div>
+          <div class="checkout-total"><span>Total</span><strong>${money(total)}</strong></div>
+        </aside>
       </div>
     </section>`;
 }

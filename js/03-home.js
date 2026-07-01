@@ -19,7 +19,7 @@ function home() {
       <section class="section dark-about">
         <div class="container about-grid">
           <div class="reveal">
-            <p class="eyebrow">Who we are</p><h2>About market</h2>
+            <p class="eyebrow">Who we are</p><h2>About Stackly Coffee</h2>
             <p>Sed sagittis sodales lobortis. Curabitur in eleifend turpis, id vehicula odio. Donec pulvinar tellus eget magna aliquet ultricies.</p>
           </div>
           <div class="feature-grid reveal">${features()}</div>
@@ -27,7 +27,7 @@ function home() {
       </section>
       <section class="section products-preview">
         <div class="container">
-          <div class="title-center reveal"><div class="ghost">Products</div><p class="eyebrow">Choose your coffee</p><h2>Recent Products</h2></div>
+          <div class="title-center reveal"><div class="ghost">Products</div><p class="eyebrow">Choose your coffee</p><h2>Fresh Coffee Products</h2></div>
           <div class="tabs" data-tabs><button class="active" data-filter="all">Coffee</button><button data-filter="green">Green coffee</button><button data-filter="italian">Italian</button><button data-filter="roasted">Roasted coffee</button></div>
           <div class="product-row">${previewProducts.map(p => productCard(p, true)).join("")}</div>
           <div class="view-all"><a class="btn outline" href="#shop">View all products</a></div>
@@ -38,8 +38,8 @@ function home() {
         <div class="container testimonial-wrap reveal">
           <button class="testimonial-arrow" data-testimonial-prev aria-label="Previous testimonial"><i class="fa-solid fa-chevron-left"></i></button>
           <div>
-            <p class="eyebrow">Our clients say</p>
-            <h2>Testimonials</h2>
+            <p class="eyebrow">Customer stories</p>
+            <h2>What Coffee Lovers Say</h2>
             <div class="testimonial-box">
               <p><small id="testimonialPerson">${testimonials[0][0]}<br>${testimonials[0][1]}</small></p>
               <p id="testimonialText">${testimonials[0][2]}</p>
@@ -58,7 +58,7 @@ function home() {
         <div class="container offer-ticket reveal">
           <div class="offer-ticket-copy">
             <p class="eyebrow">Special offer</p>
-            <h2>Get your discount</h2>
+            <h2>Save on Stackly Favorites</h2>
             <p>Morbi malesuada dui id sodales luctus. Duis laoreet vel lorem.</p>
             <div class="offer-code"><span>Use code</span><strong>STACKLY20</strong></div>
           </div>
@@ -73,7 +73,7 @@ function home() {
         </div>
       </section>
       ${roastJourney()}${cafeServices()}
-      <section class="section"><div class="container"><div class="title-center reveal"><div class="ghost">Blog</div><p class="eyebrow">Our Blog</p><h2>Recent posts</h2></div><div class="post-grid">${posts.slice(0,4).map(postCard).join("")}</div><div class="view-all"><a class="btn outline" href="#blog">Read more</a></div></div></section>
+      <section class="section"><div class="container"><div class="title-center reveal"><div class="ghost">Blog</div><p class="eyebrow">Our Blog</p><h2>Latest Coffee Stories</h2></div><div class="post-grid">${posts.slice(0,4).map(postCard).join("")}</div><div class="view-all"><a class="btn outline" href="#blog">Read more</a></div></div></section>
       ${footer()}
     </div>`;
 }
