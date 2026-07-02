@@ -281,4 +281,16 @@ function updateTopButton() {
 toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 window.addEventListener("scroll", updateTopButton);
 window.addEventListener("hashchange", render);
+window.addEventListener("popstate", render);
+
+function hashRoute(hash) {
+  return (hash || "").replace("#", "") || "home";
+}
+
+document.addEventListener("click", event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link) return;
+  if (hashRoute(link.getAttribute("href")) === hashRoute(location.hash)) render();
+});
+
 render();

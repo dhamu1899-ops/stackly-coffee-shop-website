@@ -86,7 +86,7 @@ function checkoutPage() {
             </div>
             <div class="auth-field"><label>Email address</label><input required type="email" placeholder="you@example.com"></div>
             <div class="auth-field"><label>Delivery address</label><textarea required placeholder="House number, street, city"></textarea></div>
-            <div class="auth-submit"><button class="btn" type="submit">Place order</button><a class="btn dark" href="#shop">Continue shopping</a></div>
+            <div class="auth-submit"><button class="btn" type="submit">Place order</button><a class="btn dark" href="#home">Continue shopping</a></div>
             <p class="auth-message" aria-live="polite"></p>
           </form>` : `<div class="hero-actions"><a class="btn" href="#shop">Shop products</a><a class="btn dark" href="#home">Back home</a></div>`}
         </div>

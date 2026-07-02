@@ -1554,7 +1554,7 @@ img { max-width: 100%; display: block; }
   content: "";
   position: absolute;
   left: 0;
-  right: 18px;
+  right: 0;
   bottom: -8px;
   height: 2px;
   background: var(--tan);
@@ -1565,7 +1565,6 @@ img { max-width: 100%; display: block; }
 .main-nav a:hover, .main-nav a.active { color: var(--tan); }
 .main-nav a:hover::after,
 .main-nav a.active::after { transform: scaleX(1); }
-.main-nav span { margin-left: 5px; color: var(--tan); }
 .mobile-menu-start { display: none; }
 .header-actions {
   display: flex;
@@ -2569,7 +2568,7 @@ p { color: var(--muted); line-height: 1.7; font-size: 15px; }
 .auth-field textarea {
   min-height: 128px;
   padding-top: 14px;
-  resize: vertical;
+  resize: none;
 }
 .role-choice {
   display: grid;
@@ -2615,6 +2614,8 @@ p { color: var(--muted); line-height: 1.7; font-size: 15px; }
 .auth-submit {
   display: flex;
   justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
   margin-top: 10px;
 }
 .auth-submit .btn {
